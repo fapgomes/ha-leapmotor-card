@@ -524,6 +524,31 @@ matched against. Every key is valid as an override target under
 | `scheduleWeekly` | binary_sensor | `charging_planned_weekly` |
 | `scheduleCancelledOnce` | binary_sensor | `charging_schedule_cancelled_once` |
 
+## Languages
+
+The card speaks English (`en`), Portuguese (`pt`) and German (`de`). The
+German translation was contributed by
+[@manuelfuchs45](https://github.com/manuelfuchs45).
+
+With no `language` set, the card follows the Home Assistant UI language,
+reduced to its base code (`de-AT` picks `de`), and falls back to English for a
+language it has no catalog for. A key a catalog lacks falls back to the English
+text too.
+
+Each language is one flat JSON file in
+[`src/translations/`](src/translations), keyed exactly as `en.json`. To add
+one:
+
+1. Copy `en.json` to `<code>.json` and translate the values, keeping every
+   `{placeholder}` as it is.
+2. Import it in `src/localize.ts` and add it to `CATALOGUES`.
+3. Add it to the language dropdown in `src/leapmotor-card-editor.ts`, labeled
+   in its own language.
+4. Add it to the catalog tests in `test/localize.test.ts`, which check that it
+   has the same keys and placeholders as `en.json`.
+
+A pull request is welcome; so is the JSON file alone, attached to an issue.
+
 ## Development
 
 ```bash
