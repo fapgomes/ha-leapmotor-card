@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createTranslator, formatDuration, pickLanguage } from '../src/localize'
+import de from '../src/translations/de.json'
 import en from '../src/translations/en.json'
 import pt from '../src/translations/pt.json'
 
@@ -13,8 +14,11 @@ describe('pickLanguage', () => {
   it('reduces a regional tag to the base language', () => {
     expect(pickLanguage(undefined, 'pt-PT')).toBe('pt')
   })
+  it('reduces a German regional tag to German', () => {
+    expect(pickLanguage(undefined, 'de-DE')).toBe('de')
+  })
   it('falls back to English for a language without a catalog', () => {
-    expect(pickLanguage(undefined, 'de')).toBe('en')
+    expect(pickLanguage(undefined, 'fr')).toBe('en')
   })
   it('falls back to English with no information at all', () => {
     expect(pickLanguage(undefined, undefined)).toBe('en')
@@ -24,6 +28,9 @@ describe('pickLanguage', () => {
 describe('createTranslator', () => {
   it('translates to Portuguese', () => {
     expect(createTranslator('pt')('openings.all_closed')).toBe('Tudo fechado')
+  })
+  it('translates to German', () => {
+    expect(createTranslator('de')('openings.all_closed')).toBe('Alle geschlossen')
   })
   it('translates to English', () => {
     expect(createTranslator('en')('openings.all_closed')).toBe('All closed')
@@ -88,18 +95,39 @@ describe('translation catalogs', () => {
    * because that's what `createTranslator` returns when neither the primary
    * catalog nor the fallback one has it.
    */
-  it('pt and en have exactly the same keys', () => {
-    const ptKeys = new Set(flattenKeys(pt))
-    const enKeys = new Set(flattenKeys(en))
-    const missingInEn = [...ptKeys].filter(key => !enKeys.has(key)).sort()
-    const missingInPt = [...enKeys].filter(key => !ptKeys.has(key)).sort()
-    // The message NAMES the missing keys on each side. Whoever breaks parity
-    // needs to know which ones, not just that the counts don't match.
-    expect({ missingInEn, missingInPt }, [
-      `missing from en.json: ${missingInEn.join(', ') || '(none)'}`,
-      `missing from pt.json: ${missingInPt.join(', ') || '(none)'}`,
-    ].join('\n')).toEqual({ missingInEn: [], missingInPt: [] })
-  })
+  for (const [language, catalogue] of Object.entries({ de, pt })) {
+    it(`${language} and en have exactly the same keys`, () => {
+      const otherKeys = new Set(flattenKeys(catalogue))
+      const enKeys = new Set(flattenKeys(en))
+      const missingInEn = [...otherKeys].filter(key => !enKeys.has(key)).sort()
+      const missingInOther = [...enKeys].filter(key => !otherKeys.has(key)).sort()
+      // The message NAMES the missing keys on each side. Whoever breaks parity
+      // needs to know which ones, not just that the counts don't match.
+      expect({ missingInEn, missingInOther }, [
+        `missing from en.json: ${missingInEn.join(', ') || '(none)'}`,
+        `missing from ${language}.json: ${missingInOther.join(', ') || '(none)'}`,
+      ].join('\n')).toEqual({ missingInEn: [], missingInOther: [] })
+    })
+  }
+
+  /*
+   * Same keys is not enough: a translation that drops or renames a
+   * placeholder compiles and passes the test above, and then shows the user
+   * a literal `{percent}` or loses the number altogether.
+   */
+  for (const [language, catalogue] of Object.entries({ de, pt })) {
+    it(`${language} keeps every placeholder en uses`, () => {
+      const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
+      const mismatched = Object.entries(en as Record<string, string>)
+        .filter(([key, text]) => {
+          const other = (catalogue as Record<string, string>)[key]
+          return other !== undefined
+            && placeholders(other).join() !== placeholders(text).join()
+        })
+        .map(([key]) => key)
+      expect(mismatched, `placeholders differ in ${language}.json`).toEqual([])
+    })
+  }
 
   /*
    * Neither label in the Trip sub-view that describes the cloud's short-term
@@ -119,11 +147,12 @@ describe('translation catalogs', () => {
   const COUNTED_IN_WORDS = new RegExp([
     'one|two|three|four|five|six|seven|eight|nine|ten|week',
     'um|uma|dois|duas|tr[êe]s|quatro|cinco|seis|sete|oito|nove|dez|semana',
+    'eins|zwei|drei|vier|f[üu]nf|sechs|sieben|acht|neun|zehn|woche',
   ].join('|'), 'i')
 
   it('the labels of the recent period name no number of days', () => {
     for (const key of ['trip.recent_days', 'trip.heading_daily']) {
-      for (const [language, catalogue] of Object.entries({ en, pt })) {
+      for (const [language, catalogue] of Object.entries({ de, en, pt })) {
         const label = (catalogue as Record<string, string>)[key]
         expect(label, `${key} in ${language}`).toBeDefined()
         expect(label, `${key} in ${language}`).not.toMatch(/\d/)
@@ -136,8 +165,9 @@ describe('translation catalogs', () => {
    * Two empty catalogs have the same keys — none — and would pass the test
    * above without saying anything. This one closes that gap.
    */
-  it('neither catalog is empty', () => {
-    expect(flattenKeys(pt).length).toBeGreaterThan(0)
-    expect(flattenKeys(en).length).toBe(flattenKeys(pt).length)
+  it('no catalog is empty', () => {
+    expect(flattenKeys(en).length).toBeGreaterThan(0)
+    expect(flattenKeys(pt).length).toBe(flattenKeys(en).length)
+    expect(flattenKeys(de).length).toBe(flattenKeys(en).length)
   })
 })

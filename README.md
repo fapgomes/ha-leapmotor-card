@@ -100,7 +100,7 @@ entities:
 | --- | --- | --- | --- |
 | `device` | string | *(auto-detected)* | Device ID, or any entity ID belonging to the car. May be omitted if only one Leapmotor device exists in your Home Assistant instance; if there is more than one, `device` is required. |
 | `name` | string | device name | Overrides the name shown in the card header. |
-| `language` | string | `hass.locale.language` (falls back to `en` if unsupported) | Forces the card's language regardless of the Home Assistant UI language. Supported values: `pt`, `en`. |
+| `language` | string | `hass.locale.language` (falls back to `en` if unsupported) | Forces the card's language regardless of the Home Assistant UI language. Supported values: `pt`, `en`, `de`. |
 | `image` | `auto` \| `entity` \| `none` \| URL | `auto` | `auto` shows the vehicle's `entity_picture` when available and falls back to the built-in silhouette; `entity` shows only the picture from the vehicle's image entity (no silhouette fallback); `none` hides the image entirely; any other string is used as a literal image URL. |
 | `actions` | list of action IDs | `[unlock, lock, trunk, windows, findVehicle, sunshade]` | Which action buttons appear in the action row. Valid IDs: `unlock`, `lock`, `trunk`, `windows`, `sunshade`, `quickCool`, `quickHeat`, `defrost`, `findVehicle`, `unlockCharger`, `refresh`, `climate`, `steeringWheelHeat`, `mirrorHeat`, `batteryPreheat`. |
 | `confirm_actions` | list of action IDs | `[unlock]` | Subset of `actions` (or any of the same valid action IDs) that ask for confirmation before calling the service. |
