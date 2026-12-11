@@ -5,6 +5,23 @@ Every notable change to this project is recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.14] — 2026-12-11
+
+### Added
+
+- A German translation, contributed by
+  [@manuelfuchs45](https://github.com/manuelfuchs45) in
+  [#2](https://github.com/fapgomes/ha-leapmotor-card/issues/2). The editor
+  offers "Deutsch", and the automatic choice picks it up from a German Home
+  Assistant UI.
+- The README has a Languages section: which catalogs exist, how the language
+  is chosen, and what adding one takes.
+
+### Changed
+
+- The catalog tests cover every language rather than Portuguese alone, and
+  check that each translation keeps every placeholder the English text uses.
+
 ## [0.4.13] — 2026-10-20
 
 ### Fixed
