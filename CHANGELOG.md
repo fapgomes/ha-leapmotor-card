@@ -5,6 +5,22 @@ Every notable change to this project is recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.15] — 2026-12-19
+
+### Fixed
+
+- On a T03 with integration v0.7.5 or later, the per-day energy is shown
+  again. v0.7.5 declares `energy_scope: unconfirmed` on every model, a scope
+  the card did not know, so the T03's kilowatt-hours disappeared without a
+  word. The line above the rows now reads *Energy as the cloud reports it;
+  whether it includes climate and accessories is unconfirmed*, and no longer
+  claims driving energy only.
+- On a B10 with integration v0.7.5 or later, the per-day rows say why they
+  carry no energy. v0.7.5 withholds the B10's daily kilowatt-hours with
+  `energy_unavailable_reason: unreliable_source`
+  ([kerniger/leapmotor-ha#67](https://github.com/kerniger/leapmotor-ha/issues/67)),
+  and the card now names that reason in English, Portuguese and German.
+
 ## [0.4.14] — 2026-12-11
 
 ### Added
