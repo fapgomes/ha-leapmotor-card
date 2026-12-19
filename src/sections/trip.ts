@@ -50,6 +50,7 @@ export const SCOPE_KEYS: Record<EnergyScope, { confirmed: string; presumed: stri
 export const UNAVAILABLE_KEYS: Record<EnergyUnavailableReason, string> = {
   unverified_unit: 'trip.daily_energy_no_unit',
   incomplete_data: 'trip.daily_energy_incomplete',
+  unreliable_source: 'trip.daily_energy_unreliable',
 }
 
 /**

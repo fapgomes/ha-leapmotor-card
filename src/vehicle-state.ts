@@ -459,11 +459,13 @@ const KNOWN_ENERGY_UNITS = new Map<string, EnergyUnit>([
 /**
  * The integration's reasons for publishing no usable energy, mapped onto the
  * card's own. v0.7.3 publishes `unverified_unit` and `incomplete_data`, or
- * `null` when it is withholding nothing.
+ * `null` when it is withholding nothing; v0.7.5 adds `unreliable_source`,
+ * which is what a B10 sends from then on.
  */
 const KNOWN_UNAVAILABLE_REASONS = new Map<string, EnergyUnavailableReason>([
   ['unverified_unit', 'unverified_unit'],
   ['incomplete_data', 'incomplete_data'],
+  ['unreliable_source', 'unreliable_source'],
 ])
 
 /**

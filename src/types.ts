@@ -158,13 +158,16 @@ export type EnergyUnit = 'kWh'
 /**
  * Why the integration says it published no usable per-day energy, in the
  * card's own vocabulary. `unverified_unit` is the T03 case above, on v0.7.3;
- * `incomplete_data` is a period whose readings did not all arrive.
+ * `incomplete_data` is a period whose readings did not all arrive;
+ * `unreliable_source` is the B10 from v0.7.5 on, whose daily field upstream
+ * found to fall short of the car's own driving energy by a varying amount
+ * (kerniger/leapmotor-ha#67), so it publishes no kilowatt-hours for it.
  *
  * It is a REASON and never a permission: nothing here can put a figure back
  * on screen, and the absence of a reason is not an assurance either — every
  * integration older than v0.7.3 declares none at all.
  */
-export type EnergyUnavailableReason = 'unverified_unit' | 'incomplete_data'
+export type EnergyUnavailableReason = 'unverified_unit' | 'incomplete_data' | 'unreliable_source'
 
 /**
  * The qualification the per-day energy is shown under: what it counts, what

@@ -256,6 +256,29 @@ export const SEVEN_DAY_ATTRIBUTES_T03_V074 = {
 }
 
 /**
+ * Integration v0.7.5 on a B10, after the comparison in
+ * https://github.com/kerniger/leapmotor-ha/issues/67 showed the daily field
+ * falling short of the car's own driving energy — 0 kWh for a day with 2.0 of
+ * driving. Upstream keeps the rows, the mileage and the cloud's number in
+ * `energy_raw`, nulls both kilowatt-hour fields, and says why. The scope
+ * becomes `unconfirmed` on every model, a name this card has no wording for;
+ * the rows would carry no energy even if it had one.
+ */
+const DAILY_DETAIL_B10_V075 = DAILY_DETAIL_V073.map(day => ({
+  ...day,
+  energy_kwh: null,
+  driving_energy_kwh: null,
+  energy_unavailable_reason: 'unreliable_source',
+}))
+
+export const SEVEN_DAY_ATTRIBUTES_B10_V075 = {
+  ...SEVEN_DAY_ATTRIBUTES_LABELED,
+  daily_detail: DAILY_DETAIL_B10_V075,
+  energy_scope: 'unconfirmed',
+  energy_unavailable_reason: 'unreliable_source',
+}
+
+/**
  * A hypothetical later integration that verified the unit to be something
  * else, and said so. It is synthetic, and it is the sharpest test of the gate
  * there is: the compatibility keys upstream never renamed still read

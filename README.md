@@ -336,8 +336,13 @@ card. The card did not establish the reading and will not overrule it.
 
 When there is no energy and the integration said why, that line is replaced by
 one that says so — *Energy not shown: the integration cannot verify the unit
-the cloud reports*, or the same for an incomplete period. It appears only when
-a reason actually arrived, which is v0.7.3 and later: every older version
+the cloud reports*, or the same for an incomplete period, or, on a B10 from
+v0.7.5 on, *Energy not shown: the integration reports the cloud's daily
+figures as unreliable*. v0.7.5 withholds the B10's daily kilowatt-hours after
+an aligned comparison found the daily field below the car's own driving energy,
+by a different amount each day
+([kerniger/leapmotor-ha#67](https://github.com/kerniger/leapmotor-ha/issues/67)).
+The line appears only when a reason actually arrived, which is v0.7.3 and later: every older version
 declares nothing, and a sentence written from that silence would show up on
 most dashboards in the world saying nothing at all.
 

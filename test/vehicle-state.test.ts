@@ -9,6 +9,7 @@ import {
   EXPECTED_DAYS, EXPECTED_DAYS_WITH_ENERGY, REAL_NOW, REAL_SPECS, SEVEN_DAY_ATTRIBUTES,
   SEVEN_DAY_ATTRIBUTES_LABELED, SEVEN_DAY_ATTRIBUTES_SCOPED, SEVEN_DAY_ATTRIBUTES_T03,
   SEVEN_DAY_ATTRIBUTES_T03_V074,
+  SEVEN_DAY_ATTRIBUTES_B10_V075,
   SEVEN_DAY_ATTRIBUTES_UNKNOWN_UNIT, realHass,
 } from './fixtures/real-states'
 
@@ -945,6 +946,10 @@ describe('parseEnergyUnavailable', () => {
     expect(parseEnergyUnavailable('  incomplete_data  ')).toBe('incomplete_data')
   })
 
+  it('reads the reason integration v0.7.5 adds for the B10', () => {
+    expect(parseEnergyUnavailable('unreliable_source')).toBe('unreliable_source')
+  })
+
   it('is nothing at all when no reason was given', () => {
     // `null` is v0.7.3 withholding nothing; the absence is every integration
     // older than it. Neither is a sentence the card can write.
@@ -1141,6 +1146,15 @@ describe('buildVehicleState — daily breakdown', () => {
     expect(daily?.end).toBe('2026-09-23')
     expect(daily?.days[daily.days.length - 1]).toEqual({ date: '2026-09-23', distanceKm: 13, energyKwh: 1.25 })
     expect(daily?.days[0]).toEqual({ date: '2026-09-17', distanceKm: 2, energyKwh: 0.274 })
+  })
+
+  it('carries no energy on a B10 with v0.7.5, and says why', () => {
+    // Upstream withholds the B10's daily kilowatt-hours as unreliable and
+    // keeps the mileage, which is what the card goes on showing.
+    const daily = trip(SEVEN_DAY_ATTRIBUTES_B10_V075).dailyBreakdown
+    expect(daily?.days).toEqual(EXPECTED_DAYS)
+    expect(daily?.energy).toBeUndefined()
+    expect(daily?.energyUnavailable).toBe('unreliable_source')
   })
 
   it('carries the incomplete-data reason the same way', () => {

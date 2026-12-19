@@ -110,6 +110,7 @@
   "trip.daily_energy_driving_presumed": "Vermutlich nur Fahrenergie, ohne Klima und Nebenverbraucher",
   "trip.daily_energy_no_unit": "Energie nicht angezeigt: Die Integration kann die von der Cloud gemeldete Einheit nicht prüfen",
   "trip.daily_energy_incomplete": "Energie nicht angezeigt: Die Integration meldet die Werte als unvollständig",
+  "trip.daily_energy_unreliable": "Energie nicht angezeigt: Die Integration stuft die täglichen Werte der Cloud als unzuverlässig ein",
   "trip.odometer": "Kilometerstand",
   "trip.recent_days": "Letzte Tage",
   "trip.consumption": "Durchschnitt 6 Wochen",

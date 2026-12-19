@@ -110,6 +110,7 @@
   "trip.daily_energy_driving_presumed": "Presumed driving energy only, excluding climate and accessories",
   "trip.daily_energy_no_unit": "Energy not shown: the integration cannot verify the unit the cloud reports",
   "trip.daily_energy_incomplete": "Energy not shown: the integration reports the readings as incomplete",
+  "trip.daily_energy_unreliable": "Energy not shown: the integration reports the cloud's daily figures as unreliable",
   "trip.odometer": "Odometer",
   "trip.recent_days": "Recent days",
   "trip.consumption": "6 week average",
