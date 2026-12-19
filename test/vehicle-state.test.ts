@@ -10,6 +10,7 @@ import {
   SEVEN_DAY_ATTRIBUTES_LABELED, SEVEN_DAY_ATTRIBUTES_SCOPED, SEVEN_DAY_ATTRIBUTES_T03,
   SEVEN_DAY_ATTRIBUTES_T03_V074,
   SEVEN_DAY_ATTRIBUTES_B10_V075,
+  SEVEN_DAY_ATTRIBUTES_T03_V075,
   SEVEN_DAY_ATTRIBUTES_UNKNOWN_UNIT, realHass,
 } from './fixtures/real-states'
 
@@ -982,6 +983,12 @@ describe('parseDailyEnergy', () => {
     }
   })
 
+  it('reads the unconfirmed scope integration v0.7.5 declares', () => {
+    expect(parseDailyEnergy('unconfirmed', false, 'kWh')).toEqual({
+      scope: 'unconfirmed', unit: 'kWh', confirmed: false,
+    })
+  })
+
   it('is nothing at all for a scope this card does not know', () => {
     // A newer integration counting something this code has no wording for.
     // Inventing a label on the spot is the defect 0.4.10 was released to fix,
@@ -1146,6 +1153,13 @@ describe('buildVehicleState — daily breakdown', () => {
     expect(daily?.end).toBe('2026-09-23')
     expect(daily?.days[daily.days.length - 1]).toEqual({ date: '2026-09-23', distanceKm: 13, energyKwh: 1.25 })
     expect(daily?.days[0]).toEqual({ date: '2026-09-17', distanceKm: 2, energyKwh: 0.274 })
+  })
+
+  it('carries the energy on a T03 with v0.7.5, under the unconfirmed scope', () => {
+    const daily = trip(SEVEN_DAY_ATTRIBUTES_T03_V075).dailyBreakdown
+    expect(daily?.energy).toEqual({ scope: 'unconfirmed', unit: 'kWh', confirmed: false })
+    expect(daily?.energyUnavailable).toBeUndefined()
+    expect(daily?.days[daily.days.length - 1]).toEqual({ date: '2026-09-23', distanceKm: 13, energyKwh: 1.25 })
   })
 
   it('carries no energy on a B10 with v0.7.5, and says why', () => {

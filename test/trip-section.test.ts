@@ -8,7 +8,7 @@ import { fakeHass } from './helpers/fake-hass'
 import {
   EXPECTED_DAYS, REAL_NOW, REAL_SPECS, SEVEN_DAY_ATTRIBUTES, SEVEN_DAY_ATTRIBUTES_LABELED,
   SEVEN_DAY_ATTRIBUTES_SCOPED, SEVEN_DAY_ATTRIBUTES_T03, SEVEN_DAY_ATTRIBUTES_T03_V074,
-  SEVEN_DAY_ATTRIBUTES_B10_V075,
+  SEVEN_DAY_ATTRIBUTES_B10_V075, SEVEN_DAY_ATTRIBUTES_T03_V075,
   SEVEN_DAY_ATTRIBUTES_UNKNOWN_UNIT,
 } from './fixtures/real-states'
 
@@ -283,6 +283,14 @@ describe('leapmotor-trip — the per-day block', () => {
     const shown = render({ ...SEVEN_DAY_ATTRIBUTES_LABELED, energy_unavailable_reason: 'incomplete_data' })
     expect(shown).not.toContain('trip.daily_energy_incomplete')
     expect(shown).toContain('trip.daily_energy_driving_presumed')
+  })
+
+  it('shows a T03\'s energy on v0.7.5 under a label that claims no scope', () => {
+    const markup = render(SEVEN_DAY_ATTRIBUTES_T03_V075)
+    expect(dayRows(markup)[0]).toBe('Sep 23 13 km · 1.3 kWh')
+    expect(markup.split('trip.daily_energy_unconfirmed')).toHaveLength(2)
+    expect(markup).not.toContain('trip.daily_energy_driving')
+    expect(markup).not.toContain('class="withheld muted"')
   })
 
   it('says why on a B10 with v0.7.5, beside the distances it still shows', () => {

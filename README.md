@@ -334,6 +334,14 @@ in the integration's own terms and adds no confidence of its own**: while
 ever sets it to `true` the same line drops the word with nothing edited in the
 card. The card did not establish the reading and will not overrule it.
 
+**From v0.7.5 on, the integration declares `energy_scope: unconfirmed` on
+every model**, and the card reads that too. The T03's rows still read
+`13 km · 1.3 kWh`, and the line above them says only what is known: *Energy as
+the cloud reports it; whether it includes climate and accessories is
+unconfirmed*. It does not say "driving", because one T03 day of 6426 Wh
+matched the cloud's 6.2 kWh of driving plus 0.2 kWh of other energy. A B10
+gets no energy at all on v0.7.5, for the reason given below.
+
 When there is no energy and the integration said why, that line is replaced by
 one that says so — *Energy not shown: the integration cannot verify the unit
 the cloud reports*, or the same for an incomplete period, or, on a B10 from

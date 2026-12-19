@@ -134,8 +134,17 @@ export interface TripDay {
  * to within the cloud's own rounding, which is internal consistency and not a
  * measurement of what the number counts, and upstream declines to confirm the
  * reading from its own captures.
+ *
+ * `unconfirmed` is what integration v0.7.5 and later declare for every model,
+ * after the B10's daily field was found to fall short even of the car's own
+ * driving energy (kerniger/leapmotor-ha#67). It names no quantity at all, and
+ * the label the card writes for it says exactly that: the figure is the
+ * cloud's, and what it includes is not known. On a T03 the figures are still
+ * the converted kilowatt-hours v0.7.4 settled on, and a T03 owner's day
+ * matched the cloud's driving plus other energy, so a driving-only label
+ * would be the wrong guess; on a B10 the rows carry no energy to label.
  */
-export type EnergyScope = 'driving'
+export type EnergyScope = 'driving' | 'unconfirmed'
 
 /**
  * The unit a per-day energy is measured in, again in the card's own

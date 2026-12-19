@@ -437,6 +437,9 @@ export function parseDailyDetail(value: unknown, unit?: EnergyUnit): TripDay[] {
 const KNOWN_ENERGY_SCOPES = new Map<string, EnergyScope>([
   ['presumed_driving_only', 'driving'],
   ['driving_only', 'driving'],
+  // v0.7.5 and later, on every model: a scope nobody has established, which
+  // the card can still state honestly because it claims nothing.
+  ['unconfirmed', 'unconfirmed'],
 ])
 
 /**

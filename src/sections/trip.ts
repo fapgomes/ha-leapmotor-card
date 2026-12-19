@@ -37,6 +37,13 @@ export const SCOPE_KEYS: Record<EnergyScope, { confirmed: string; presumed: stri
     confirmed: 'trip.daily_energy_driving',
     presumed: 'trip.daily_energy_driving_presumed',
   },
+  // One wording for both: a scope that is itself "unconfirmed" has no
+  // confirmed form, and `energy_scope_confirmed: true` beside it would be a
+  // contradiction the card does not resolve in either direction.
+  unconfirmed: {
+    confirmed: 'trip.daily_energy_unconfirmed',
+    presumed: 'trip.daily_energy_unconfirmed',
+  },
 }
 
 /**

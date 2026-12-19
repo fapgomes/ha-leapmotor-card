@@ -108,6 +108,7 @@
   "trip.heading_daily": "Por dia",
   "trip.daily_energy_driving": "Apenas energia de condução, excluindo climatização e acessórios",
   "trip.daily_energy_driving_presumed": "Presumivelmente apenas energia de condução, excluindo climatização e acessórios",
+  "trip.daily_energy_unconfirmed": "Energia tal como a nuvem a reporta; não está confirmado se inclui climatização e acessórios",
   "trip.daily_energy_no_unit": "Energia não apresentada: a integração não consegue verificar a unidade que a nuvem reporta",
   "trip.daily_energy_incomplete": "Energia não apresentada: a integração reporta as leituras como incompletas",
   "trip.daily_energy_unreliable": "Energia não apresentada: a integração considera pouco fiáveis os valores diários da nuvem",
